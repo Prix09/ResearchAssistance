@@ -1,0 +1,62 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
+LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "true")
+LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY", "")
+LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT", "ResearchAssistance")
+LANGSMITH_ENDPOINT = os.getenv("LANGSMITH_ENDPOINT", "https://api.smith.langchain.com")
+MODEL_NAME = os.getenv("MODEL_NAME", "qwen/qwen3.8-27b")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+DATABASE_PATH = BASE_DIR / os.getenv( "DATABASE_PATH", "database/research_assistance.db")
+CHROMA_PATH = BASE_DIR / os.getenv("CHROMA_PATH", "data/chroma_db")
+UPLOAD_DIR = BASE_DIR / os.getenv("UPLOAD_DIR", "data/uploads")
+OUTPUT_DIR = BASE_DIR / os.getenv("OUTPUT_DIR", "outputs/reports")
+
+CHUNK_SIZE = 800
+CHUNK_OVERLAP = 100
+RETRIEVAL_TOP_K = 3
+
+MAX_SEARCH_RESULTS = 2
+MAX_SUBQUESTIONS = 3
+MAX_WEB_SOURCES = 5
+MAX_TOTAL_SOURCES = 5
+MAX_VERIFY_SOURCES = 5
+MAX_CLAIMS = 3
+MAX_SOURCE_TOKENS = 300
+MAX_VERIFICATION_TOKENS = 1200
+MAX_CLAIM_INPUT_TOKENS = 1200
+
+MAX_SOURCE_CHARS = 1200
+MAX_SYNTHESIS_CHARS = 7500
+MAX_VERIFICATION_CHARS = 2500
+MAX_CLAIM_INPUT_CHARS = 9000
+MAX_PLAN_STEPS = 5
+
+MAX_LLM_OUTPUT_TOKENS = 700
+
+MAX_CONCURRENT_EXTRACTIONS = 3
+MAX_RETRIES = 3
+MAX_GRAPH_STEPS = 20
+
+SEARCH_TIMEOUT = 15
+EXTRACTION_TIMEOUT = 30
+LLM_TIMEOUT = 45
+DOCUMENT_TIMEOUT = 20
+RETRIEVAL_TIMEOUT = 10
+WORKFLOW_TIMEOUT = 180
+SEARCH_CACHE_TTL = 900
+EXTRACTION_CACHE_TTL = 86400
+
+for directory in [
+    DATABASE_PATH.parent,
+    CHROMA_PATH,
+    UPLOAD_DIR,
+    OUTPUT_DIR
+]:
+    directory.mkdir(parents=True, exist_ok=True)
